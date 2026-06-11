@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DICE - Game Zone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* CSS Styling */
+    :root {
+      --bg-color: #0b0b0f;
+      --surface: rgba(255, 255, 255, 0.05);
+      --primary: #00ffcc;
+      --secondary: #ff007f;
+      --tertiary: #b026ff;
+      --text-main: #ffffff;
+      --text-muted: #a0a0b5;
+      --glass-bg: rgba(11, 11, 15, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: radial-gradient(circle at 15% 50%, rgba(0, 255, 204, 0.05), transparent 25%),
+                        radial-gradient(circle at 85% 30%, rgba(255, 0, 127, 0.05), transparent 25%);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', sans-serif;
+      text-transform: uppercase;
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--primary);
+      transition: all 0.3s ease;
+    }
+
+    a:hover {
+      text-shadow: 0 0 10px var(--primary);
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--glass-border);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #fff;
+      text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--primary), 0 0 40px var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo i {
+      color: var(--secondary);
+      text-shadow: 0 0 10px var(--secondary);
+    }
+
+    .nav-items {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .social-link {
+      font-size: 1.2rem;
+      color: #e1306c;
+      text-shadow: 0 0 5px #e1306c;
+    }
+
+    .hours-badge {
+      background: linear-gradient(45deg, var(--tertiary), var(--secondary));
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .hours-badge.low {
+      background: linear-gradient(45deg, #ff4b2b, #ff416c);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 65, 108, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(255, 65, 108, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 65, 108, 0); }
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #000;
+      box-shadow: 0 0 10px var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: #fff;
+      box-shadow: 0 0 20px var(--primary), 0 0 40px var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #000;
+      box-shadow: 0 0 15px var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-top: 80px;
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover;
+      opacity: 0.3;
+      z-index: -1;
+      filter: blur(2px);
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      text-shadow: 0 0 20px rgba(0,0,0,0.8);
+    }
+    
+    .hero-content p {
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .glitch {
+      position: relative;
+      display: inline-block;
+    }
+
+    .glitch::before, .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-color);
+    }
+
+    .glitch::before {
+      left: 2px;
+      text-shadow: -2px 0 var(--secondary);
+      clip: rect(24px, 550px, 90px, 0);
+      animation: glitch-anim-2 3s infinite linear alternate-reverse;
+    }
+
+    .glitch::after {
+      left: -2px;
+      text-shadow: -2px 0 var(--primary);
+      clip: rect(85px, 550px, 140px, 0);
+      animation: glitch-anim 2.5s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch-anim {
+      0% { clip: rect(13px, 9999px, 83px, 0); }
+      20% { clip: rect(61px, 9999px, 20px, 0); }
+      40% { clip: rect(11px, 9999px, 110px, 0); }
+      60% { clip: rect(96px, 9999px, 5px, 0); }
+      80% { clip: rect(24px, 9999px, 75px, 0); }
+      100% { clip: rect(80px, 9999px, 44px, 0); }
+    }
+    
+    @keyframes glitch-anim-2 {
+      0% { clip: rect(65px, 9999px, 100px, 0); }
+      20% { clip: rect(3px, 9999px, 13px, 0); }
+      40% { clip: rect(85px, 9999px, 56px, 0); }
+      60% { clip: rect(10px, 9999px, 90px, 0); }
+      80% { clip: rect(44px, 9999px, 20px, 0); }
+      100% { clip: rect(90px, 9999px, 30px, 0); }
+    }
+
+    /* Section Headers */
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin: 60px 0 40px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: var(--primary);
+      margin: 10px auto 0;
+      border-radius: 2px;
+      box-shadow: 0 0 10px var(--primary);
+    }
+
+    /* Memberships */
+    .memberships {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 0 5%;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--glass-border);
+      border-radius: 15px;
+      padding: 40px;
+      width: 320px;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: rotate(45deg);
+      transition: all 0.6s ease;
+      opacity: 0;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary);
+      box-shadow: 0 15px 30px rgba(0, 255, 204, 0.2);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+      left: 100%;
+    }
+
+    .card h3 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .card .price {
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+    
+    .card .currency {
+      font-size: 1.2rem;
+      vertical-align: super;
+    }
+
+    /* Catalog */
+    .catalog-container {
+      padding: 0 5%;
+      margin-bottom: 60px;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 15px;
+      background: var(--surface);
+      padding: 15px 25px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--glass-border);
+      color: white;
+      padding: 12px 15px 12px 40px;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--text-muted);
+      color: var(--text-muted);
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #000;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .game-card {
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--glass-border);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-card:hover {
+      transform: scale(1.05);
+      border-color: var(--secondary);
+      box-shadow: 0 10px 20px rgba(255, 0, 127, 0.2);
+      z-index: 10;
+    }
+
+    .game-img-wrapper {
+      position: relative;
+      padding-top: 150%; /* 2:3 aspect ratio */
+      overflow: hidden;
+      background: #1a1a1a;
+    }
+
+    .game-img-wrapper img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .game-card:hover .game-img-wrapper img {
+      transform: scale(1.1);
+    }
+
+    .game-info {
+      padding: 15px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .game-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .game-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stars {
+      color: #ffc107;
+    }
+
+    .game-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(11, 11, 15, 0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      text-align: center;
+    }
+
+    .game-card:hover .game-overlay {
+      opacity: 1;
+    }
+    
+    .game-overlay p {
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(5px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content {
+      background: #15151c;
+      width: 90%;
+      max-width: 500px;
+      border-radius: 15px;
+      padding: 30px;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.3s;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .close-modal:hover {
+      color: var(--secondary);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .form-group input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--glass-border);
+      padding: 12px;
+      border-radius: 8px;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      background: #050508;
+      padding: 40px 5%;
+      text-align: center;
+      border-top: 1px solid var(--glass-border);
+      margin-top: 60px;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      font-size: 2rem;
+      margin: 0 10px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(135deg, var(--secondary), var(--tertiary));
+      color: white;
+      padding: 15px 25px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 3000;
+      transform: translateX(150%);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    /* Loading Spinner */
+    .loader {
+      border: 4px solid rgba(255,255,255,0.1);
+      border-top: 4px solid var(--primary);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 40px auto;
+      display: none;
+    }
+
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-content h1 { font-size: 2.5rem; }
+      .nav-items { gap: 10px; }
+      .hours-badge span { display: none; }
+      .btn { padding: 8px 12px; font-size: 0.8rem; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+      .filters { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <i class="fa-solid fa-dice"></i> DICE
+    </div>
+    <div class="nav-items">
+      <div id="hoursDisplay" class="hours-badge">
+        <i class="fa-solid fa-clock"></i> <span>My Hours:</span> <b id="hoursCount">0</b>
+      </div>
+      <button class="btn btn-outline" onclick="useHour()"><i class="fa-solid fa-gamepad"></i> Use 1 Hr</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1 class="glitch" data-text="DICE GAME ZONE">DICE GAME ZONE</h1>
+      <p>Premium PS4 Experience. Next-Level Gaming.</p>
+      <a href="#memberships" class="btn btn-primary btn-lg">Get Membership</a>
+    </div>
+  </section>
+
+  <section id="memberships">
+    <h2 class="section-title">Memberships</h2>
+    <div class="memberships">
+      <div class="card">
+        <h3>5 Hours</h3>
+        <div class="price"><span class="currency">₹</span>400</div>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Perfect for a quick session</p>
+        <button class="btn btn-primary" style="width: 100%" onclick="openCheckout(5, 400)">Buy Now</button>
+      </div>
+      <div class="card">
+        <h3>10 Hours</h3>
+        <div class="price"><span class="currency">₹</span>750</div>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">For the hardcore gamers</p>
+        <button class="btn btn-primary" style="width: 100%" onclick="openCheckout(10, 750)">Buy Now</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="catalog-container">
+    <h2 class="section-title">PS4 Game Catalog</h2>
+    
+    <div class="filters">
+      <div class="search-box">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search games by name...">
+      </div>
+      <div class="filter-btn-group" id="genreFilters">
+        <button class="filter-btn active" data-genre="all">All</button>
+        <button class="filter-btn" data-genre="Action">Action</button>
+        <button class="filter-btn" data-genre="RPG">RPG</button>
+        <button class="filter-btn" data-genre="Shooter">Shooter</button>
+        <button class="filter-btn" data-genre="Fighting">Fighting</button>
+        <button class="filter-btn" data-genre="Platformer">Platformer</button>
+      </div>
+    </div>
+
+    <div class="loader" id="loader"></div>
+    <div class="grid" id="gameGrid">
+      <!-- Games injected via JS -->
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="logo">
+        <i class="fa-solid fa-dice"></i> DICE
+      </div>
+      <p style="color: var(--text-muted)">Your ultimate gaming destination.</p>
+      <div class="footer-links">
+        <a href="https://instagram.com/dicegamezone" target="_blank" class="social-link" title="Follow us on Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 10px;">&copy; 2023 DICE Game Zone. All rights reserved.</p>
+      
+      <!-- Admin util -->
+      <button onclick="clearStorage()" style="background: transparent; border: 1px solid #333; color: #555; font-size: 10px; padding: 2px 5px; margin-top: 20px; cursor: pointer;">Admin: Reset Data</button>
+    </div>
+  </footer>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-content">
+      <i class="fa-solid fa-times close-modal" onclick="closeCheckout()"></i>
+      <h2 style="margin-bottom: 20px; color: var(--primary);">Checkout</h2>
+      <p id="checkoutSummary" style="margin-bottom: 20px; color: var(--text-muted);"></p>
+      
+      <form id="checkoutForm" onsubmit="handlePurchase(event)">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="custName" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="custEmail" required placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label>Phone Number (Optional)</label>
+          <input type="tel" id="custPhone" placeholder="+91 9876543210">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Confirm Purchase</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-check-circle" id="toastIcon"></i>
+    <span id="toastMsg">Action successful!</span>
+  </div>
+
+  <script>
+    // System Data & State
+    let selectedPackage = { hours: 0, price: 0 };
+    let currentHours = 0;
+    let allGames = [];
+
+    // The curated list of 60 PS4 games.
+    // We use Steam AppIDs for high-quality vertical covers from Steam CDN.
+    // If the vertical cover is missing, it falls back to the header image.
+    const gameData = [
+      { id: 1593500, title: "God of War", genre: "Action", year: 2018, rating: 5, desc: "Kratos returns in a masterpiece of action and storytelling." },
+      { id: 1817070, title: "Marvel's Spider-Man Remastered", genre: "Action", year: 2018, rating: 5, desc: "Swing through New York City as the web-slinger." },
+      { id: 1817190, title: "Marvel's Spider-Man: Miles Morales", genre: "Action", year: 2020, rating: 4.8, desc: "Experience the rise of Miles Morales as the new Spider-Man." },
+      { id: 1151640, title: "Horizon Zero Dawn", genre: "RPG", year: 2017, rating: 4.8, desc: "Hunt robotic dinosaurs in a beautiful post-apocalyptic world." },
+      { id: 1259420, title: "Days Gone", genre: "Action", year: 2019, rating: 4.2, desc: "Ride and fight against hordes of Freakers in the Pacific Northwest." },
+      { id: 1888930, title: "The Last of Us Part I", genre: "Action", year: 2013, rating: 5, desc: "A harrowing journey across a ruined America." },
+      { id: 1659420, title: "Uncharted: Legacy of Thieves", genre: "Action", year: 2016, rating: 4.9, desc: "Seek your fortune and leave your mark on the map." },
+      { id: 1649240, title: "Returnal", genre: "Shooter", year: 2021, rating: 4.5, desc: "Break the cycle in this challenging roguelike shooter." },
+      { id: 2215430, title: "Ghost of Tsushima", genre: "Action", year: 2020, rating: 4.9, desc: "Become the Ghost and defend Tsushima island." },
+      { id: 553850, title: "Helldivers 2", genre: "Shooter", year: 2024, rating: 4.7, desc: "Spread Managed Democracy across the galaxy." },
+      { id: 1895880, title: "Ratchet & Clank: Rift Apart", genre: "Platformer", year: 2021, rating: 4.8, desc: "Blast your way through an interdimensional adventure." },
+      { id: 1190460, title: "Death Stranding", genre: "Action", year: 2019, rating: 4.4, desc: "Reconnect a fractured society one delivery at a time." },
+      { id: 1599660, title: "Sackboy: A Big Adventure", genre: "Platformer", year: 2020, rating: 4.3, desc: "Iconic PlayStation hero Sackboy bursts into breathtaking 3D multiplayer platforming action." },
+      { id: 1222140, title: "Detroit: Become Human", genre: "Adventure", year: 2018, rating: 4.6, desc: "How far will you go to be free?" },
+      { id: 1192570, title: "Beyond: Two Souls", genre: "Adventure", year: 2013, rating: 4.1, desc: "Live an extraordinary life linked to a powerful supernatural entity." },
+      { id: 1195360, title: "Heavy Rain", genre: "Adventure", year: 2010, rating: 4.2, desc: "Experience a gripping psychological thriller." },
+      { id: 1036890, title: "Journey", genre: "Adventure", year: 2012, rating: 4.9, desc: "Explore the ancient, mysterious world of Journey." },
+      { id: 2620060, title: "Until Dawn", genre: "Horror", year: 2015, rating: 4.5, desc: "Eight friends are trapped on a remote mountain retreat." },
+      { id: 485510, title: "Nioh", genre: "RPG", year: 2017, rating: 4.4, desc: "Master the lethal arts of the samurai." },
+      { id: 1325200, title: "Nioh 2", genre: "RPG", year: 2020, rating: 4.6, desc: "Defy death and unleash your darkness." },
+      { id: 1462040, title: "Final Fantasy VII Remake", genre: "RPG", year: 2020, rating: 4.8, desc: "The timeless classic reimagined." },
+      { id: 665330, title: "Final Fantasy XV", genre: "RPG", year: 2016, rating: 4.3, desc: "Embark on an unforgettable journey." },
+      { id: 524220, title: "NieR: Automata", genre: "RPG", year: 2017, rating: 4.9, desc: "Join androids 2B and 9S in a dystopian world." },
+      { id: 1687950, title: "Persona 5 Royal", genre: "RPG", year: 2019, rating: 5, desc: "Steal hearts as the Phantom Thieves." },
+      { id: 638970, title: "Yakuza 0", genre: "Action", year: 2015, rating: 4.8, desc: "The glitz, glamour, and unbridled decadence of the 80s." },
+      { id: 834530, title: "Yakuza Kiwami", genre: "Action", year: 2016, rating: 4.5, desc: "The definitive remake of the original Yakuza." },
+      { id: 1235140, title: "Yakuza: Like a Dragon", genre: "RPG", year: 2020, rating: 4.7, desc: "Rise like a dragon from rock bottom." },
+      { id: 582010, title: "Monster Hunter: World", genre: "RPG", year: 2018, rating: 4.8, desc: "Welcome to a new world of hunting." },
+      { id: 883710, title: "Resident Evil 2", genre: "Horror", year: 2019, rating: 4.9, desc: "A terrifying reimagining of the horror classic." },
+      { id: 952060, title: "Resident Evil 3", genre: "Horror", year: 2020, rating: 4.3, desc: "Jill Valentine escapes Raccoon City." },
+      { id: 2050650, title: "Resident Evil 4", genre: "Horror", year: 2023, rating: 4.9, desc: "Survival is just the beginning." },
+      { id: 418370, title: "Resident Evil 7", genre: "Horror", year: 2017, rating: 4.7, desc: "Fear comes home." },
+      { id: 1196590, title: "Resident Evil Village", genre: "Horror", year: 2021, rating: 4.8, desc: "Experience survival horror like never before." },
+      { id: 601150, title: "Devil May Cry 5", genre: "Action", year: 2019, rating: 4.8, desc: "The ultimate devil hunter returns." },
+      { id: 310950, title: "Street Fighter V", genre: "Fighting", year: 2016, rating: 4.1, desc: "Experience the intensity of head-to-head battles." },
+      { id: 389730, title: "Tekken 7", genre: "Fighting", year: 2017, rating: 4.6, desc: "All fights are personal." },
+      { id: 976310, title: "Mortal Kombat 11", genre: "Fighting", year: 2019, rating: 4.7, desc: "The franchise returns better than ever." },
+      { id: 627270, title: "Injustice 2", genre: "Fighting", year: 2017, rating: 4.5, desc: "Every battle defines you." },
+      { id: 678950, title: "Dragon Ball FighterZ", genre: "Fighting", year: 2018, rating: 4.8, desc: "Spectacular fights with all-powerful fighters." },
+      { id: 271590, title: "Grand Theft Auto V", genre: "Action", year: 2013, rating: 4.9, desc: "Welcome to Los Santos." },
+      { id: 1174180, title: "Red Dead Redemption 2", genre: "Action", year: 2018, rating: 5, desc: "An epic tale of life in America’s unforgiving heartland." },
+      { id: 292030, title: "The Witcher 3: Wild Hunt", genre: "RPG", year: 2015, rating: 5, desc: "Become a monster slayer for hire." },
+      { id: 1091500, title: "Cyberpunk 2077", genre: "RPG", year: 2020, rating: 4.2, desc: "Explore the dark future of Night City." },
+      { id: 377160, title: "Fallout 4", genre: "RPG", year: 2015, rating: 4.5, desc: "Welcome home to the wasteland." },
+      { id: 489830, title: "Skyrim Special Edition", genre: "RPG", year: 2016, rating: 4.8, desc: "The epic fantasy masterpiece." },
+      { id: 379720, title: "Doom", genre: "Shooter", year: 2016, rating: 4.8, desc: "Fight like hell." },
+      { id: 782330, title: "Doom Eternal", genre: "Shooter", year: 2020, rating: 4.9, desc: "Raze hell." },
+      { id: 612880, title: "Wolfenstein II", genre: "Shooter", year: 2017, rating: 4.6, desc: "Liberate America." },
+      { id: 403640, title: "Dishonored 2", genre: "Action", year: 2016, rating: 4.7, desc: "Take back what's yours." },
+      { id: 480490, title: "Prey", genre: "Shooter", year: 2017, rating: 4.6, desc: "Survive the Talos I space station." },
+      { id: 814380, title: "Sekiro: Shadows Die Twice", genre: "Action", year: 2019, rating: 4.8, desc: "Take revenge. Restore your honor." },
+      { id: 374320, title: "Dark Souls III", genre: "RPG", year: 2016, rating: 4.8, desc: "Only embers remain." },
+      { id: 1245620, title: "Elden Ring", genre: "RPG", year: 2022, rating: 5, desc: "Rise, Tarnished." },
+      { id: 1888160, title: "Armored Core VI", genre: "Action", year: 2023, rating: 4.8, desc: "Assemble and pilot your own mech." },
+      { id: 367520, title: "Hollow Knight", genre: "Platformer", year: 2017, rating: 4.9, desc: "Descend into the dark." },
+      { id: 504230, title: "Celeste", genre: "Platformer", year: 2018, rating: 4.9, desc: "Help Madeline survive her inner demons." },
+      { id: 1145360, title: "Hades", genre: "Action", year: 2020, rating: 4.9, desc: "Defy the god of the dead." },
+      { id: 588650, title: "Dead Cells", genre: "Platformer", year: 2018, rating: 4.8, desc: "Kill. Die. Learn. Repeat." },
+      { id: 413150, title: "Stardew Valley", genre: "RPG", year: 2016, rating: 4.9, desc: "Create the farm of your dreams." },
+      { id: 252950, title: "Rocket League", genre: "Action", year: 2015, rating: 4.6, desc: "Soccer meets driving." }
+    ];
+
+    // Initialization
+    window.onload = () => {
+      initStorage();
+      loadGames();
+      setupEventListeners();
+    };
+
+    function initStorage() {
+      const storedHours = localStorage.getItem('diceHours');
+      if (storedHours) {
+        currentHours = parseInt(storedHours);
+      } else {
+        currentHours = 0;
+        localStorage.setItem('diceHours', currentHours);
+      }
+      updateHoursDisplay();
+    }
+
+    function updateHoursDisplay() {
+      const badge = document.getElementById('hoursDisplay');
+      const count = document.getElementById('hoursCount');
+      count.innerText = currentHours;
+      
+      if (currentHours < 2) {
+        badge.classList.add('low');
+      } else {
+        badge.classList.remove('low');
+      }
+    }
+
+    // Image fallback logic: try library asset, then header asset, then placeholder
+    function handleImgError(img, appId, title) {
+      if (img.src.includes('library_600x900.jpg')) {
+        img.src = `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`;
+      } else if (img.src.includes('header.jpg')) {
+        img.src = `https://via.placeholder.com/600x900/15151c/00ffcc?text=${encodeURIComponent(title)}`;
+      }
+    }
+
+    function loadGames() {
+      allGames = gameData;
+      renderGames(allGames);
+    }
+
+    function renderGames(gamesToRender) {
+      const grid = document.getElementById('gameGrid');
+      grid.innerHTML = '';
+      
+      if (gamesToRender.length === 0) {
+        grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">No games found matching your criteria.</p>';
+        return;
+      }
+
+      gamesToRender.forEach(game => {
+        const stars = Array(5).fill(0).map((_, i) => 
+          i < Math.floor(game.rating) ? '<i class="fa-solid fa-star"></i>' : 
+          (i < game.rating ? '<i class="fa-solid fa-star-half-stroke"></i>' : '<i class="fa-regular fa-star"></i>')
+        ).join('');
+
+        const card = document.createElement('div');
+        card.className = 'game-card';
+        
+        // Initial image URL is the vertical library capsule
+        const imgUrl = `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${game.id}/library_600x900.jpg`;
+        
+        card.innerHTML = `
+          <div class="game-img-wrapper">
+            <img src="${imgUrl}" alt="${game.title}" onerror="handleImgError(this, ${game.id}, '${game.title}')" loading="lazy">
+            <div class="game-overlay">
+              <p>${game.desc}</p>
+              <button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem;">Play Demo</button>
+            </div>
+          </div>
+          <div class="game-info">
+            <div class="game-title" title="${game.title}">${game.title}</div>
+            <div class="game-meta">
+              <span>${game.genre} &bull; ${game.year}</span>
+              <span class="stars">${stars}</span>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function setupEventListeners() {
+      // Search functionality
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        filterCatalog();
+      });
+
+      // Genre filters
+      const genreBtns = document.querySelectorAll('.filter-btn');
+      genreBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          genreBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          filterCatalog();
+        });
+      });
+    }
+
+    function filterCatalog() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const activeGenreBtn = document.querySelector('.filter-btn.active');
+      const genre = activeGenreBtn ? activeGenreBtn.getAttribute('data-genre') : 'all';
+
+      const filtered = allGames.filter(game => {
+        const matchesSearch = game.title.toLowerCase().includes(searchTerm) || game.genre.toLowerCase().includes(searchTerm);
+        const matchesGenre = genre === 'all' || game.genre === genre;
+        return matchesSearch && matchesGenre;
+      });
+
+      renderGames(filtered);
+    }
+
+    // Modal & Purchase Logic
+    function openCheckout(hours, price) {
+      selectedPackage = { hours, price };
+      document.getElementById('checkoutSummary').innerText = `You are buying ${hours} hours for ₹${price}.`;
+      document.getElementById('checkoutModal').classList.add('active');
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkoutModal').classList.remove('active');
+      document.getElementById('checkoutForm').reset();
+    }
+
+    function handlePurchase(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value;
+      if (!name) return;
+
+      // Simulate payment processing
+      closeCheckout();
+      
+      // Update balance
+      currentHours += selectedPackage.hours;
+      localStorage.setItem('diceHours', currentHours);
+      updateHoursDisplay();
+
+      showToast(`${selectedPackage.hours} hours added to your membership!`, 'success');
+    }
+
+    function useHour() {
+      if (currentHours > 0) {
+        currentHours -= 1;
+        localStorage.setItem('diceHours', currentHours);
+        updateHoursDisplay();
+        showToast('1 hour used – enjoy your game!', 'info');
+      } else {
+        showToast('You have no hours left! Please top up.', 'error');
+      }
+    }
+
+    function showToast(message, type) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toastMsg');
+      const icon = document.getElementById('toastIcon');
+
+      msg.innerText = message;
+      
+      if (type === 'error') {
+        toast.style.background = 'linear-gradient(135deg, #ff4b2b, #ff416c)';
+        icon.className = 'fa-solid fa-triangle-exclamation';
+      } else if (type === 'info') {
+        toast.style.background = 'linear-gradient(135deg, #00c6ff, #0072ff)';
+        icon.className = 'fa-solid fa-gamepad';
+      } else {
+        toast.style.background = 'linear-gradient(135deg, var(--secondary), var(--tertiary))';
+        icon.className = 'fa-solid fa-check-circle';
+      }
+
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    function clearStorage() {
+      localStorage.removeItem('diceHours');
+      currentHours = 0;
+      updateHoursDisplay();
+      showToast('Data reset successfully.', 'info');
+    }
+  </script>
+</body>
+</html>
